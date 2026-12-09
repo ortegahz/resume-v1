@@ -27,9 +27,10 @@
 | 当前目标岗位 | `{{目标岗位}}`（未指定） |
 | 简历基线版本 | `skills/resume-tailor/templates/resume_base.md`（**模板源**；成品在 `out/`，不入库） |
 | PPT 版简历 | 走上游 `ppt-master` v6.7.3（pin 见 `skills/SOURCES.md`；`--with-upstream` 按需部署，**不入库**） |
-| 素材齐备度 | 骨架已建；`story_bank.md` 待填真实经历 |
+| 原始简历 | `memory/resume_source_huangzhe_2026.md`（v0 PDF 抽取，7 页；**源 PDF 不入库**） |
+| 素材齐备度 | 原始简历已入库（5 段工作经历 + 9 个项目 + 关键数字索引）；`story_bank.md` / `profile_base.md` 仍待从它拆条 |
 | 最近一次定制 | 无（仓库初始化） |
-| 下一步 | ① 填 `profile_base.md` / `story_bank.md`；② 贴一份 JD 到 `target_roles.md`；③ 按 `skills/resume-tailor/SKILL.md` 出第一版草稿到 `out/` |
+| 下一步 | ① 把 `resume_source_*.md` 的 §2/§3 拆成 `story_bank.md` 的 STAR 条目（出处回指 §3.x）；② 贴一份 JD 到 `target_roles.md`；③ 按 `skills/resume-tailor/SKILL.md` 出第一版草稿到 `out/` |
 
 ## §2 关键真值（**占位符**；真实值放 `memory/private/`，不入库）
 
@@ -39,7 +40,7 @@
 | 目标岗位方向 | `{{目标岗位}}` |
 | 城市 / 到岗时间 | `{{城市}}` / `{{到岗时间}}` |
 | 联系方式 | `{{手机号}}` · `{{邮箱}}` · `{{GitHub/主页}}`（真实值见 `memory/private/contact.md`，该目录已 gitignore） |
-| 最高学历 | `{{学校}}` · `{{专业}}` · `{{学位}}` · `{{起止时间}}` |
+| 最高学历 | 北京信息科技大学（原北京机械工业学院）· 自动化 · 全日制本科（起止时间原文未写） |
 | 工作年限 | `{{工作年限}}` |
 
 ## §3 素材清单（指向专题档）
@@ -49,6 +50,7 @@
 | `memory/profile_base.md` | 基础信息 / 教育 / 技能 / 证书（占位符） | 骨架 |
 | `memory/target_roles.md` | 目标岗位与 JD 库 | 骨架 |
 | `memory/story_bank.md` | STAR 素材库（数字必带出处） | 骨架 |
+| `memory/resume_source_huangzhe_2026.md` | **原始简历 v0 全文抽取**（工作经历 5 段 / 项目 9 个 / 关键数字索引） | ✅ 已入库（联系方式脱敏） |
 
 ## §4 目标岗位 / JD 库（摘要，明细在 `memory/target_roles.md`）
 
@@ -70,6 +72,7 @@
 |:--|:--|:--|:--|
 | §001 | 仓库初始化 | `memory.md` | BODY 区首节 |
 | §002 | 范围拍板：核心 = memory + skills | `memory.md` | BODY 区 |
+| §003 | 导入原始简历 v0（PDF → md） | `memory.md` | BODY 区 |
 
 ### 6.2 归档索引（`memory/archive/`，**只增不改**）
 
@@ -84,6 +87,8 @@
 | `memory/profile_base.md` | 基础信息 | 姓名 / 教育 / 技能 / 证书，全 `{{占位符}}` |
 | `memory/target_roles.md` | 目标岗位 | 岗位方向 + JD 拆解 + 关键词 |
 | `memory/story_bank.md` | STAR 素材库 | 经历素材，数字带出处 |
+| `memory/resume_source_huangzhe_2026.md` | 原始简历 v0 | 7 页 PDF 抽成的 md 事实源；含 §5 关键数字索引，出处回指 §3.x |
+| `memory/private/contact.md`（**未跟踪**） | 私密联系方式 | 真实电话 / 邮箱；永不 `git add` |
 
 ## §8 工具
 
@@ -111,5 +116,14 @@
 - skill 落地：自建 3 个（`resume-tailor` / `resume-memory-curator` / `resume-deck`）+ 复用已验证的上游 `ppt-master`（只 pin，见 `skills/SOURCES.md`）。
 - 模板归属：模板源跟着 skill 走（`skills/resume-tailor/templates/`），不另起顶层 `templates/`。
 - 产物：任何 pdf / docx / pptx / 图片只落 `out/`，**永不进 git**；网盘归档由用户自己管。
+
+## §003（2026-12-09）· 导入原始简历 v0（PDF → md）
+
+- 来源：`/run/media/manu/3061aec8-10bf-45ee-abd2-03ec85b7f084/resume/v0/黄喆简历_2026.pdf`（7 页 A4 · sha256 `87df5a4b6f01f978b7d8875052ba9908ceeb27dccbc6170478dce0f303628aee`）。
+- 抽取：`pdftotext -layout`（有文字层，无需 OCR）→ 人工归一断词/字距；**未改动任何数字与结论**；图片 / 版式信息按用户确认丢弃。
+- 产物：`memory/resume_source_huangzhe_2026.md`（**入库**）——5 段工作经历（2006.9 起）+ 9 个项目 + §5 关键数字索引。**源 PDF 未拷进仓库**（铁律 〇）。
+- 脱敏：电话 / 邮箱在入库文件里写成 `{{手机号}}` / `{{邮箱}}`；真实值落 `memory/private/contact.md`（**未跟踪**，铁律 五）。
+- 缺口（原文没有，未脑补）：教育起止时间 / GPA、证书 / 获奖、语言、出生年月、期望薪资、目标岗位方向、各项目团队规模与个人角色边界。
+- 下一步：把 §2 / §3 拆成 `story_bank.md` 的 STAR 条目（数字出处回指 `resume_source_*.md §3.x`），并把 §1 / §4 填进 `profile_base.md`。
 
 <!-- ===== MEMORY BODY END ===== -->
