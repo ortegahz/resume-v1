@@ -65,7 +65,9 @@ case "$mode" in
     title="${args[1]:-}"
     [ -n "$title" ] || { echo "用法：bash $0 section \"标题\"" >&2; exit 2; }
     [ -f "$MEM" ] || { echo "缺 $MEM" >&2; exit 1; }
-    last="$(grep -oE '^## §[0-9]+' "$MEM" | grep -oE '[0-9]+' | sort -n | tail -1)"
+    # 🔴 只数 **BODY 区**的活章编号：索引头里的 §0~§8 不是活章，不能参与编号
+    body_txt="$(awk '/<!-- ===== MEMORY BODY START ===== -->/{f=1;next} /<!-- ===== MEMORY BODY END ===== -->/{f=0} f' "$MEM")"
+    last="$(printf '%s\n' "$body_txt" | grep -oE '^## §[0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1)"
     last="${last:-0}"
     next=$((10#$last + 1))
     num="$(printf '%03d' "$next")"
