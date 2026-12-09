@@ -1,0 +1,88 @@
+# =============================================================================
+# resume 仓库 .gitignore
+#
+# 🔴 铁律（AGENTS.md 〇）：简历成品与中间产物（pdf / docx / 图片 / 压缩包 / 字体）
+#    **永不进 git**。仓库只跟踪 memory / skills / 模板源 / 脚本 等纯文本资产。
+#    导出物一律落 out/（本文件已挡住），归档到网盘由用户自己管。
+# =============================================================================
+
+# ---- 简历产物：文档 ----
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.pages
+*.ppt
+*.pptx
+*.odp
+*.key
+
+# ---- 简历产物：图片（含导出用的 svg）----
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.heic
+*.svg
+
+# ---- 压缩包 / 打包产物 ----
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+
+# ---- 字体（渲染用，不入库）----
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# ---- 音视频（deck 旁白 / 渲染中间件）----
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# ---- 产物目录（导出草稿 / 渲染中间件）----
+/out/*
+!/out/.gitkeep
+/build/
+/dist/
+/export/
+/tmp/
+/.cache/
+
+# ---- 私密联系方式（真实手机号 / 邮箱 / 住址 / 薪资）----
+/memory/private/
+/private/
+
+# ---- skill 部署副本（唯一编辑源 = skills/）----
+/.codex/
+/.agents/
+
+# ---- 敏感文件 ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- 工具 / 编辑器 / 系统 ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.bak_*
+*.swp
