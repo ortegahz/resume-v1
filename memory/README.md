@@ -38,6 +38,7 @@
 | **铁律** | `memory/rules.md` | 追加到对应小节；同步在 `memory.md` §0 速览补一行 |
 | **SOP / 方法** | `skills/<name>/SKILL.md` | **不写进 memory**；在 `skills/REGISTRY.md` 登记 |
 | **简历产物**（pdf/docx/图片/草稿） | `out/`（**gitignore**） | ⛔ **永不进 git**；归档到网盘由用户自己管 |
+| **外部简历产物 / 交付目录**（别人的 pdf/docx/pptx/图片） | `memory/resume_source_*.md` · `memory/deck_source_*.md` · `memory/resume_deliverables_*.md` | **只提炼文字事实 / 数字 / 口径 / 产物索引成 md**；源文件不入库；纪律见 `memory/rules.md` §八 |
 
 ### 活章超窗 ⇒ 滚动归档（**不要手改归档卷**）
 

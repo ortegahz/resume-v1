@@ -32,6 +32,7 @@ REQ=(
   skills/REGISTRY.md skills/SOURCES.md skills/install_project_skills.sh
   skills/resume-tailor/SKILL.md skills/resume-memory-curator/SKILL.md skills/resume-deck/SKILL.md
   scripts/new_memory.sh scripts/check_repo.sh
+  scripts/extract_resume_text.py
 )
 for f in "${REQ[@]}"; do
   if [ -f "$f" ]; then ok "$f"; else bad "缺文件：$f"; fi

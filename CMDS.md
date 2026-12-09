@@ -58,6 +58,19 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py skills/r
 cd resume && codex debug prompt-input hi | tr ',' '\n' | grep -o 'resume-tailor'
 ```
 
+## 3.5 外部简历 / 交付物提炼（`memory/rules.md` §八）
+
+```bash
+# docx / pptx：纯标准库（zip + XML），只抽文字，图片/版式丢弃
+python3 scripts/extract_resume_text.py <文件.docx> -o /tmp/resume.txt
+python3 scripts/extract_resume_text.py <deck.pptx> --md -o /tmp/deck.md
+
+# pdf：需要 poppler-utils 的 pdftotext
+python3 scripts/extract_resume_text.py <文件.pdf> -o /tmp/resume.txt
+
+# 抽完必须：人工归一 + 数字对账 → 写 memory/resume_source_*.md（含 sha256 / 缺口）→ bash scripts/check_repo.sh
+```
+
 ## 4. 产物导出（**不入 git**）
 
 ```bash

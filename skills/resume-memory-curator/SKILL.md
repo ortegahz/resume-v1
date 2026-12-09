@@ -38,10 +38,11 @@ description: |
 | 单一主题深挖 | `memory/<主题>.md` | `bash scripts/new_memory.sh topic <slug> "标题"`；在 §7 专题档清单登记 |
 | 铁律 / 口径变更 | `memory/rules.md` | 追加到对应小节；同步 `memory.md` §0 速览 |
 | 简历产物（pdf/docx/图片/草稿） | `out/`（**gitignore**） | ⛔ 永不进 git；网盘归档由用户自己管 |
+| **外部简历产物 / 交付目录**（pdf / docx / pptx / 图片） | `memory/resume_source_*.md` · `memory/deck_source_*.md` · `memory/resume_deliverables_*.md` | 先 `python3 scripts/extract_resume_text.py <文件> [--md] -o /tmp/…` 抽文字，再按 `memory/rules.md` **§八** 写头部（来源 / sha256 / 抽取方式 / 差异 / 缺口）并登记；**源文件不入库** |
 
 ## 2. 流程
 
-1. **收集**：用户口述 / 旧简历（pdf · docx · 图片）/ 项目仓库 / JD。**先抽文本**：图片与版式信息可丢，只保留事实与数字。
+1. **收集**：用户口述 / 旧简历（pdf · docx · 图片）/ 交付目录 / 项目仓库 / JD。**先抽文本**：`python3 scripts/extract_resume_text.py`（图片与版式信息可丢，只保留事实与数字）；外部产物的完整纪律见 `memory/rules.md` **§八**。
 2. **去重**：与 `story_bank.md` 已有条目比对；重复的**合并**（保留更准的数字与出处），不要复制两份。
 3. **落位**：按 §1 表分类；不确定归哪类 ⇒ 问一句，不要乱放。
 4. **写出处**：每个数字写清来源（`memory.md §NNN` / `用户口述 YYYY-MM-DD` / 某项目记录）；拿不到就写「无量化」。
